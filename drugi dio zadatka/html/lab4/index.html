@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP/2 vs HTTP/1.1 Demonstracija Performansi</title>
+    
+    <!-- 100 CSS-ova za demonstraciju HPACK kompresije zaglavlja -->
+    <link rel="stylesheet" href="css/style1.css">
+    <link rel="stylesheet" href="css/style2.css">
+    <link rel="stylesheet" href="css/style3.css">
+    <link rel="stylesheet" href="css/style4.css">
+    <link rel="stylesheet" href="css/style5.css">
+    <link rel="stylesheet" href="css/style6.css">
+    <link rel="stylesheet" href="css/style7.css">
+    <link rel="stylesheet" href="css/style8.css">
+    <link rel="stylesheet" href="css/style9.css">
+    <link rel="stylesheet" href="css/style10.css">
+    <link rel="stylesheet" href="css/style11.css">
+    <link rel="stylesheet" href="css/style12.css">
+    <link rel="stylesheet" href="css/style13.css">
+    <link rel="stylesheet" href="css/style14.css">
+    <link rel="stylesheet" href="css/style15.css">
+    <link rel="stylesheet" href="css/style16.css">
+    <link rel="stylesheet" href="css/style17.css">
+    <link rel="stylesheet" href="css/style18.css">
+    <link rel="stylesheet" href="css/style19.css">
+    <link rel="stylesheet" href="css/style20.css">
+    <link rel="stylesheet" href="css/style21.css">
+    <link rel="stylesheet" href="css/style22.css">
+    <link rel="stylesheet" href="css/style23.css">
+    <link rel="stylesheet" href="css/style24.css">
+    <link rel="stylesheet" href="css/style25.css">
+    <link rel="stylesheet" href="css/style26.css">
+    <link rel="stylesheet" href="css/style27.css">
+    <link rel="stylesheet" href="css/style28.css">
+    <link rel="stylesheet" href="css/style29.css">
+    <link rel="stylesheet" href="css/style30.css">
+    <link rel="stylesheet" href="css/style31.css">
+    <link rel="stylesheet" href="css/style32.css">
+    <link rel="stylesheet" href="css/style33.css">
+    <link rel="stylesheet" href="css/style34.css">
+    <link rel="stylesheet" href="css/style35.css">
+    <link rel="stylesheet" href="css/style36.css">
+    <link rel="stylesheet" href="css/style37.css">
+    <link rel="stylesheet" href="css/style38.css">
+    <link rel="stylesheet" href="css/style39.css">
+    <link rel="stylesheet" href="css/style40.css">
+    <link rel="stylesheet" href="css/style41.css">
+    <link rel="stylesheet" href="css/style42.css">
+    <link rel="stylesheet" href="css/style43.css">
+    <link rel="stylesheet" href="css/style44.css">
+    <link rel="stylesheet" href="css/style45.css">
+    <link rel="stylesheet" href="css/style46.css">
+    <link rel="stylesheet" href="css/style47.css">
+    <link rel="stylesheet" href="css/style48.css">
+    <link rel="stylesheet" href="css/style49.css">
+    <link rel="stylesheet" href="css/style50.css">
+    <link rel="stylesheet" href="css/style51.css">
+    <link rel="stylesheet" href="css/style52.css">
+    <link rel="stylesheet" href="css/style53.css">
+    <link rel="stylesheet" href="css/style54.css">
+    <link rel="stylesheet" href="css/style55.css">
+    <link rel="stylesheet" href="css/style56.css">
+    <link rel="stylesheet" href="css/style57.css">
+    <link rel="stylesheet" href="css/style58.css">
+    <link rel="stylesheet" href="css/style59.css">
+    <link rel="stylesheet" href="css/style60.css">
+    <link rel="stylesheet" href="css/style61.css">
+    <link rel="stylesheet" href="css/style62.css">
+    <link rel="stylesheet" href="css/style63.css">
+    <link rel="stylesheet" href="css/style64.css">
+    <link rel="stylesheet" href="css/style65.css">
+    <link rel="stylesheet" href="css/style66.css">
+    <link rel="stylesheet" href="css/style67.css">
+    <link rel="stylesheet" href="css/style68.css">
+    <link rel="stylesheet" href="css/style69.css">
+    <link rel="stylesheet" href="css/style70.css">
+    <link rel="stylesheet" href="css/style71.css">
+    <link rel="stylesheet" href="css/style72.css">
+    <link rel="stylesheet" href="css/style73.css">
+    <link rel="stylesheet" href="css/style74.css">
+    <link rel="stylesheet" href="css/style75.css">
+    <link rel="stylesheet" href="css/style76.css">
+    <link rel="stylesheet" href="css/style77.css">
+    <link rel="stylesheet" href="css/style78.css">
+    <link rel="stylesheet" href="css/style79.css">
+    <link rel="stylesheet" href="css/style80.css">
+    <link rel="stylesheet" href="css/style81.css">
+    <link rel="stylesheet" href="css/style82.css">
+    <link rel="stylesheet" href="css/style83.css">
+    <link rel="stylesheet" href="css/style84.css">
+    <link rel="stylesheet" href="css/style85.css">
+    <link rel="stylesheet" href="css/style86.css">
+    <link rel="stylesheet" href="css/style87.css">
+    <link rel="stylesheet" href="css/style88.css">
+    <link rel="stylesheet" href="css/style89.css">
+    <link rel="stylesheet" href="css/style90.css">
+    <link rel="stylesheet" href="css/style91.css">
+    <link rel="stylesheet" href="css/style92.css">
+    <link rel="stylesheet" href="css/style93.css">
+    <link rel="stylesheet" href="css/style94.css">
+    <link rel="stylesheet" href="css/style95.css">
+    <link rel="stylesheet" href="css/style96.css">
+    <link rel="stylesheet" href="css/style97.css">
+    <link rel="stylesheet" href="css/style98.css">
+    <link rel="stylesheet" href="css/style99.css">
+    <link rel="stylesheet" href="css/style100.css">
+    
+   
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTTP/2 vs HTTP/1.1</h1>
+            <p class="subtitle">Usporedba Performansi i Demonstracija</p>
+        </header>
+        
+        <div class="info-box">
+            <h2>Konfiguracija Testa</h2>
+            <ul>
+                <li><strong>100 CSS datoteka</strong> - Demonstracija HPACK kompresije zaglavlja</li>
+                <li><strong>130 JavaScript datoteka</strong> - Testiranje multiplexing mogućnosti</li>
+                <li><strong>60 slika</strong> - JPG datoteke srednje veličine (20-55KB)</li>
+            </ul>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>100</h3>
+                <p>CSS Datoteka</p>
+            </div>
+            <div class="stat-card">
+                <h3>130</h3>
+                <p>JS Datoteka</p>
+            </div>
+            <div class="stat-card">
+                <h3>60</h3>
+                <p>Slika</p>
+            </div>
+            <div class="stat-card">
+                <h3>200+</h3>
+                <p>HTTP Zahtjeva</p>
+            </div>
+        </div>
+        
+        <div class="timing-display">
+            <p><strong>Provjerite Browser DevTools Network Tab</strong></p>
+            <p>Usporedite vrijeme učitavanja stranice s HTTP/2 uključenim i isključenim</p>
+        </div>
+        
+        <div class="protocol-info">
+            <div class="protocol-box http1">
+                <h3>HTTP/1.1 Ograničenja</h3>
+                <ul>
+                    <li>Maksimalno 6-8 paralelnih veza</li>
+                    <li>Head-of-line blokiranje</li>
+                    <li>Nekomprimirana zaglavlja</li>
+                    <li>Sekvencijalno učitavanje resursa</li>
+                    <li>Veća latencija</li>
+                </ul>
+            </div>
+            
+            <div class="protocol-box http2">
+                <h3>HTTP/2 Prednosti</h3>
+                <ul>
+                    <li>Multiplexing - jedna veza</li>
+                    <li>HPACK kompresija zaglavlja</li>
+                    <li>Binarni framing protokol</li>
+                    <li>Server push mogućnost</li>
+                    <li>Prioritizacija stream-ova</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-box">
+            <h2>Ključne HTTP/2 Prednosti Demonstrirane</h2>
+            <ul>
+                <li><strong>HPACK Kompresija:</strong> Više od 200 sličnih HTTP zaglavlja učinkovito komprimirano</li>
+                <li><strong>Multiplexing:</strong> Svi resursi se učitavaju paralelno preko jedne TCP veze</li>
+                <li><strong>Binarni Protokol:</strong> Brže parsiranje i smanjen overhead</li>
+                <li><strong>Bez Head-of-Line Blokiranja:</strong> Spori resursi ne blokiraju brze</li>
+            </ul>
+        </div>
+        
+        <h2 style="margin: 40px 0 20px 0; color: #333;">Galerija Slika (60 Slika)</h2>
+        <div class="image-grid">
+            <img src="images/image1.jpg" alt="Image 1" loading="lazy">
+            <img src="images/image2.jpg" alt="Image 2" loading="lazy">
+            <img src="images/image3.jpg" alt="Image 3" loading="lazy">
+            <img src="images/image4.jpg" alt="Image 4" loading="lazy">
+            <img src="images/image5.jpg" alt="Image 5" loading="lazy">
+            <img src="images/image6.jpg" alt="Image 6" loading="lazy">
+            <img src="images/image7.jpg" alt="Image 7" loading="lazy">
+            <img src="images/image8.jpg" alt="Image 8" loading="lazy">
+            <img src="images/image9.jpg" alt="Image 9" loading="lazy">
+            <img src="images/image10.jpg" alt="Image 10" loading="lazy">
+            <img src="images/image11.jpg" alt="Image 11" loading="lazy">
+            <img src="images/image12.jpg" alt="Image 12" loading="lazy">
+            <img src="images/image13.jpg" alt="Image 13" loading="lazy">
+            <img src="images/image14.jpg" alt="Image 14" loading="lazy">
+            <img src="images/image15.jpg" alt="Image 15" loading="lazy">
+            <img src="images/image16.jpg" alt="Image 16" loading="lazy">
+            <img src="images/image17.jpg" alt="Image 17" loading="lazy">
+            <img src="images/image18.jpg" alt="Image 18" loading="lazy">
+            <img src="images/image19.jpg" alt="Image 19" loading="lazy">
+            <img src="images/image20.jpg" alt="Image 20" loading="lazy">
+            <img src="images/image21.jpg" alt="Image 21" loading="lazy">
+            <img src="images/image22.jpg" alt="Image 22" loading="lazy">
+            <img src="images/image23.jpg" alt="Image 23" loading="lazy">
+            <img src="images/image24.jpg" alt="Image 24" loading="lazy">
+            <img src="images/image25.jpg" alt="Image 25" loading="lazy">
+            <img src="images/image26.jpg" alt="Image 26" loading="lazy">
+            <img src="images/image27.jpg" alt="Image 27" loading="lazy">
+            <img src="images/image28.jpg" alt="Image 28" loading="lazy">
+            <img src="images/image29.jpg" alt="Image 29" loading="lazy">
+            <img src="images/image30.jpg" alt="Image 30" loading="lazy">
+            <img src="images/image31.jpg" alt="Image 31" loading="lazy">
+            <img src="images/image32.jpg" alt="Image 32" loading="lazy">
+            <img src="images/image33.jpg" alt="Image 33" loading="lazy">
+            <img src="images/image34.jpg" alt="Image 34" loading="lazy">
+            <img src="images/image35.jpg" alt="Image 35" loading="lazy">
+            <img src="images/image36.jpg" alt="Image 36" loading="lazy">
+            <img src="images/image37.jpg" alt="Image 37" loading="lazy">
+            <img src="images/image38.jpg" alt="Image 38" loading="lazy">
+            <img src="images/image39.jpg" alt="Image 39" loading="lazy">
+            <img src="images/image40.jpg" alt="Image 40" loading="lazy">
+            <img src="images/image41.jpg" alt="Image 41" loading="lazy">
+            <img src="images/image42.jpg" alt="Image 42" loading="lazy">
+            <img src="images/image43.jpg" alt="Image 43" loading="lazy">
+            <img src="images/image44.jpg" alt="Image 44" loading="lazy">
+            <img src="images/image45.jpg" alt="Image 45" loading="lazy">
+            <img src="images/image46.jpg" alt="Image 46" loading="lazy">
+            <img src="images/image47.jpg" alt="Image 47" loading="lazy">
+            <img src="images/image48.jpg" alt="Image 48" loading="lazy">
+            <img src="images/image49.jpg" alt="Image 49" loading="lazy">
+            <img src="images/image50.jpg" alt="Image 50" loading="lazy">
+            <img src="images/image51.jpg" alt="Image 51" loading="lazy">
+            <img src="images/image52.jpg" alt="Image 52" loading="lazy">
+            <img src="images/image53.jpg" alt="Image 53" loading="lazy">
+            <img src="images/image54.jpg" alt="Image 54" loading="lazy">
+            <img src="images/image55.jpg" alt="Image 55" loading="lazy">
+            <img src="images/image56.jpg" alt="Image 56" loading="lazy">
+            <img src="images/image57.jpg" alt="Image 57" loading="lazy">
+            <img src="images/image58.jpg" alt="Image 58" loading="lazy">
+            <img src="images/image59.jpg" alt="Image 59" loading="lazy">
+            <img src="images/image60.jpg" alt="Image 60" loading="lazy">
+        </div>
+        
+        <footer>
+            <p><strong>WEB2 Lab 4 - HTTP/2 Demonstracija</strong></p>
+            <p>Testiranje HTTP/2 multiplexinga, HPACK kompresije i binarnog framinga</p>
+        </footer>
+    </div>
+    
+    <!-- Učitavanje 30 JavaScript datoteka za demonstraciju multiplexinga -->
+    <script src="js/script1.js"></script>
+    <script src="js/script2.js"></script>
+    <script src="js/script3.js"></script>
+    <script src="js/script4.js"></script>
+    <script src="js/script5.js"></script>
+    <script src="js/script6.js"></script>
+    <script src="js/script7.js"></script>
+    <script src="js/script8.js"></script>
+    <script src="js/script9.js"></script>
+    <script src="js/script10.js"></script>
+    <script src="js/script11.js"></script>
+    <script src="js/script12.js"></script>
+    <script src="js/script13.js"></script>
+    <script src="js/script14.js"></script>
+    <script src="js/script15.js"></script>
+    <script src="js/script16.js"></script>
+    <script src="js/script17.js"></script>
+    <script src="js/script18.js"></script>
+    <script src="js/script19.js"></script>
+    <script src="js/script20.js"></script>
+    <script src="js/script21.js"></script>
+    <script src="js/script22.js"></script>
+    <script src="js/script23.js"></script>
+    <script src="js/script24.js"></script>
+    <script src="js/script25.js"></script>
+    <script src="js/script26.js"></script>
+    <script src="js/script27.js"></script>
+    <script src="js/script28.js"></script>
+    <script src="js/script29.js"></script>
+    <script src="js/script30.js"></script>
+    <script src="js/script31.js"></script>
+    <script src="js/script32.js"></script>
+    <script src="js/script33.js"></script>
+    <script src="js/script34.js"></script>
+    <script src="js/script35.js"></script>
+    <script src="js/script36.js"></script>
+    <script src="js/script37.js"></script>
+    <script src="js/script38.js"></script>
+    <script src="js/script39.js"></script>
+    <script src="js/script40.js"></script>
+    <script src="js/script41.js"></script>
+    <script src="js/script42.js"></script>
+    <script src="js/script43.js"></script>
+    <script src="js/script44.js"></script>
+    <script src="js/script45.js"></script>
+    <script src="js/script46.js"></script>
+    <script src="js/script47.js"></script>
+    <script src="js/script48.js"></script>
+    <script src="js/script49.js"></script>
+    <script src="js/script50.js"></script>
+    <script src="js/script51.js"></script>
+    <script src="js/script52.js"></script>
+    <script src="js/script53.js"></script>
+    <script src="js/script54.js"></script>
+    <script src="js/script55.js"></script>
+    <script src="js/script56.js"></script>
+    <script src="js/script57.js"></script>
+    <script src="js/script58.js"></script>
+    <script src="js/script59.js"></script>
+    <script src="js/script60.js"></script>
+    <script src="js/script61.js"></script>
+    <script src="js/script62.js"></script>
+    <script src="js/script63.js"></script>
+    <script src="js/script64.js"></script>
+    <script src="js/script65.js"></script>
+    <script src="js/script66.js"></script>
+    <script src="js/script67.js"></script>
+    <script src="js/script68.js"></script>
+    <script src="js/script69.js"></script>
+    <script src="js/script70.js"></script>
+    <script src="js/script71.js"></script>
+    <script src="js/script72.js"></script>
+    <script src="js/script73.js"></script>
+    <script src="js/script74.js"></script>
+    <script src="js/script75.js"></script>
+    <script src="js/script76.js"></script>
+    <script src="js/script77.js"></script>
+    <script src="js/script78.js"></script>
+    <script src="js/script79.js"></script>
+    <script src="js/script80.js"></script>
+    <script src="js/script81.js"></script>
+    <script src="js/script82.js"></script>
+    <script src="js/script83.js"></script>
+    <script src="js/script84.js"></script>
+    <script src="js/script85.js"></script>
+    <script src="js/script86.js"></script>
+    <script src="js/script87.js"></script>
+    <script src="js/script88.js"></script>
+    <script src="js/script89.js"></script>
+    <script src="js/script90.js"></script>
+    <script src="js/script91.js"></script>
+    <script src="js/script92.js"></script>
+    <script src="js/script93.js"></script>
+    <script src="js/script94.js"></script>
+    <script src="js/script95.js"></script>
+    <script src="js/script96.js"></script>
+    <script src="js/script97.js"></script>
+    <script src="js/script98.js"></script>
+    <script src="js/script99.js"></script>
+    <script src="js/script100.js"></script>
+    <script src="js/script101.js"></script>
+    <script src="js/script102.js"></script>
+    <script src="js/script103.js"></script>
+    <script src="js/script104.js"></script>
+    <script src="js/script105.js"></script>
+    <script src="js/script106.js"></script>
+    <script src="js/script107.js"></script>
+    <script src="js/script108.js"></script>
+    <script src="js/script109.js"></script>
+    <script src="js/script110.js"></script>
+    <script src="js/script111.js"></script>
+    <script src="js/script112.js"></script>
+    <script src="js/script113.js"></script>
+    <script src="js/script114.js"></script>
+    <script src="js/script115.js"></script>
+    <script src="js/script116.js"></script>
+    <script src="js/script117.js"></script>
+    <script src="js/script118.js"></script>
+    <script src="js/script119.js"></script>
+    <script src="js/script120.js"></script>
+    <script src="js/script121.js"></script>
+    <script src="js/script122.js"></script>
+    <script src="js/script123.js"></script>
+    <script src="js/script124.js"></script>
+    <script src="js/script125.js"></script>
+    <script src="js/script126.js"></script>
+    <script src="js/script127.js"></script>
+    <script src="js/script128.js"></script>
+    <script src="js/script129.js"></script>
+    <script src="js/script130.js"></script>
+    
+    <script>
+        //statistika u console logu
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const perfData = window.performance.timing;
+                const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+                const domLoadTime = perfData.domContentLoadedEventEnd - perfData.navigationStart;
+                
+                console.log('%c=== Page Load Performance ===', 'color: #667eea; font-weight: bold; font-size: 16px;');
+                console.log('DOM Content Loaded:', domLoadTime + 'ms');
+                console.log('Page Load Complete:', pageLoadTime + 'ms');
+                console.log('Resources:', performance.getEntriesByType('resource').length);
+                
+                // HTTP/2 Detection
+                const resources = performance.getEntriesByType('resource');
+                const http2Resources = resources.filter(r => r.nextHopProtocol && r.nextHopProtocol.includes('h2'));
+                
+                if (http2Resources.length > 0) {
+                    console.log('%cHTTP/2 is ENABLED', 'color: green; font-weight: bold; font-size: 14px;');
+                    console.log('HTTP/2 Resources:', http2Resources.length);
+                } else {
+                    console.log('%cHTTP/2 is DISABLED (using HTTP/1.x)', 'color: red; font-weight: bold; font-size: 14px;');
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

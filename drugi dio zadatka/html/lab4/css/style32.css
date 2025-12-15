@@ -1,0 +1,32 @@
+/* Background Gradients and Base Layout */
+body {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Alternative gradient patterns */
+@media (prefers-reduced-motion: no-preference) {
+    body {
+        animation: subtle-shift 20s ease-in-out infinite;
+    }
+}
+
+@keyframes subtle-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Responsive padding */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+}
+
+@media (min-width: 1400px) {
+    body {
+        padding: 40px;
+    }
+}

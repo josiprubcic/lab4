@@ -1,0 +1,52 @@
+/* HTTP/2 Demo Stylesheet 13 - Yellow/White/Black Theme */
+/* This file demonstrates HPACK header compression in HTTP/2 */
+
+.element-group-13 {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 26px 0;
+    border: 1px solid #ffd700;
+    background: rgba(255, 215, 0, 0.03);
+}
+
+.element-group-13:hover {
+    background: rgba(255, 215, 0, 0.3);
+    transition: background 0.3s ease;
+}
+
+/* Responsive design for element group 13 */
+@media (max-width: 768px) {
+    .element-group-13 {
+        padding: 6px;
+        margin: 13px 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .element-group-13 {
+        padding: 26px;
+        max-width: 100%;
+    }
+}
+
+/* Animation keyframes for group 13 */
+@keyframes slideIn13 {
+    from {
+        opacity: 0;
+        transform: translateX(-130px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animated-element-13 {
+    animation: slideIn13 0.13s ease-out;
+}
+
+/* Additional utility classes for HTTP/2 demo */
+.spacing-13 { margin: 65px 0; }
+.padding-13 { padding: 39px; }
+.text-size-13 { font-size: 23px; }

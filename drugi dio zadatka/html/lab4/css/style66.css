@@ -1,0 +1,30 @@
+/* Info Box Container Styles */
+.info-box {
+    background: linear-gradient(135deg, #fffef0 0%, #fffff8 100%);
+    border-left: 5px solid #ffd700;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.info-box:hover {
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.info-box h2 {
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    border: none;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .info-box {
+        padding: 15px;
+        margin: 20px 0;
+    }
+}

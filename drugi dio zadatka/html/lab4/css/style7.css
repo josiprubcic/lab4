@@ -1,0 +1,33 @@
+/* Info Box List Styling */
+.info-box ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.info-box li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    color: #444;
+    line-height: 1.6;
+    transition: color 0.2s ease;
+}
+
+.info-box li:hover {
+    color: #1a1a1a;
+}
+
+.info-box li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.info-box li strong {
+    color: #1a1a1a;
+    font-weight: 600;
+}

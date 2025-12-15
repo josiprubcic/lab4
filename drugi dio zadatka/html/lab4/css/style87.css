@@ -1,0 +1,94 @@
+/* HTTP/2 Performance Demo - Stylesheet Part 27 */
+/* Yellow/White/Black Color Scheme - HPACK Compression Test */
+
+/* Common HTTP headers will be compressed by HPACK in HTTP/2 */
+/* Content-Type: text/css */
+/* Cache-Control: public, max-age=31536000 */
+/* Accept-Encoding: gzip, deflate, br */
+
+.section-27 {
+    position: relative;
+    padding: 20px;
+    margin: 15px 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.section-27 h3 {
+    color: #1a1a1a;
+    font-size: 1.5em;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.section-27 p {
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* Interactive elements */
+.button-27 {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+    color: #1a1a1a;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.button-27:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 768px) {
+    .section-27 {
+        padding: 15px;
+        margin: 10px 0;
+    }
+    .button-27 {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+
+@media (min-width: 1200px) {
+    .section-27 {
+        padding: 30px;
+    }
+}
+
+/* Animation for section 27 */
+@keyframes fadeIn27 {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-27.animated {
+    animation: fadeIn27 0.6s ease-out forwards;
+}
+
+/* Grid utilities */
+.grid-col-27 {
+    grid-column: span 1;
+}
+
+/* Spacing utilities */
+.mt-27 { margin-top: 135px; }
+.mb-27 { margin-bottom: 135px; }
+.pt-27 { padding-top: 81px; }
+.pb-27 { padding-bottom: 81px; }

@@ -1,0 +1,52 @@
+/* HTTP/2 Demo Stylesheet 19 - Yellow/White/Black Theme */
+/* This file demonstrates HPACK header compression in HTTP/2 */
+
+.element-group-19 {
+    display: block;
+    width: 100%;
+    padding: 19px;
+    margin: 38px 0;
+    border: 1px solid #ffd700;
+    background: rgba(255, 215, 0, 0.09);
+}
+
+.element-group-19:hover {
+    background: rgba(255, 215, 0, 0.9);
+    transition: background 0.3s ease;
+}
+
+/* Responsive design for element group 19 */
+@media (max-width: 768px) {
+    .element-group-19 {
+        padding: 9px;
+        margin: 19px 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .element-group-19 {
+        padding: 38px;
+        max-width: 100%;
+    }
+}
+
+/* Animation keyframes for group 19 */
+@keyframes slideIn19 {
+    from {
+        opacity: 0;
+        transform: translateX(-190px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animated-element-19 {
+    animation: slideIn19 0.19s ease-out;
+}
+
+/* Additional utility classes for HTTP/2 demo */
+.spacing-19 { margin: 95px 0; }
+.padding-19 { padding: 57px; }
+.text-size-19 { font-size: 29px; }

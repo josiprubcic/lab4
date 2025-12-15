@@ -1,0 +1,52 @@
+/* HTTP/2 Demo Stylesheet 16 - Yellow/White/Black Theme */
+/* This file demonstrates HPACK header compression in HTTP/2 */
+
+.element-group-16 {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 32px 0;
+    border: 1px solid #ffd700;
+    background: rgba(255, 215, 0, 0.06);
+}
+
+.element-group-16:hover {
+    background: rgba(255, 215, 0, 0.6);
+    transition: background 0.3s ease;
+}
+
+/* Responsive design for element group 16 */
+@media (max-width: 768px) {
+    .element-group-16 {
+        padding: 8px;
+        margin: 16px 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .element-group-16 {
+        padding: 32px;
+        max-width: 100%;
+    }
+}
+
+/* Animation keyframes for group 16 */
+@keyframes slideIn16 {
+    from {
+        opacity: 0;
+        transform: translateX(-160px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animated-element-16 {
+    animation: slideIn16 0.16s ease-out;
+}
+
+/* Additional utility classes for HTTP/2 demo */
+.spacing-16 { margin: 80px 0; }
+.padding-16 { padding: 48px; }
+.text-size-16 { font-size: 26px; }
